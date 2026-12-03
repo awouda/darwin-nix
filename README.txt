@@ -30,4 +30,4 @@ darwin-nix Setup
 
 4. Post-install manual steps:
    - Brave: Open brave://settings/extensions/v2 and toggle uBlock Origin On.
-   - Hyperkey: Enable Hyper Key in Raycast Settings -> Extensions -> Hyper Key.
+   - Hyperkey: Enable Hyper Key in Raycast Settings -> Extensions -> Hyper Key (without Shift)
