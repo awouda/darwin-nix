@@ -48,6 +48,12 @@ in
     fshow
     git-fuzzy-pkg
 
+    # --- Scala ---
+    sbt
+    scala-cli
+    coursier
+    scalafmt
+
     # --- Language Servers (LSPs) for Neovim ---
     pyright
     typescript-language-server
