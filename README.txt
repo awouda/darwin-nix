@@ -1,6 +1,12 @@
 darwin-nix Setup
 ================
 
+0. Install Nix (Determinate Systems):
+   curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
+   (Alternatively, download and run the macOS .pkg from https://determinate.systems)
+
+   Restart your terminal after installation.
+
 1. Clone this repository into ~/nix/config:
    git clone https://github.com/awouda/darwin-nix.git ~/nix/config
    cd ~/nix/config
@@ -17,7 +23,11 @@ darwin-nix Setup
    - <NEW-HOSTNAME>: run `scutil --get LocalHostName`
    - <NEW-USERNAME>: run `whoami`
 
-3. Apply the configuration:
-   sudo darwin-rebuild switch --flake path:$HOME/nix/config#$(scutil --get LocalHostName)
+3. Bootstrap nix-darwin (first-time run):
+   sudo nix run nix-darwin -- switch --flake path:$HOME/nix/config#$(scutil --get LocalHostName)
 
-   After the first successful switch, you can use the `drsw` alias.
+   After the first successful switch, use the `drsw` alias for updates.
+
+4. Post-install manual steps:
+   - Brave: Open brave://settings/extensions/v2 and toggle uBlock Origin On.
+   - Hyperkey: Enable Hyper Key in Raycast Settings -> Extensions -> Hyper Key.

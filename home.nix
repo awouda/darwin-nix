@@ -4,7 +4,6 @@
     ./neovim.nix
     ./aerospace.nix
     ./apps.nix
-    ./karabiner.nix
   ];
 
   home.stateVersion = "25.11";

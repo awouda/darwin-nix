@@ -22,8 +22,6 @@
         modules = [
           # System Level
           ({ pkgs, ... }: {
-            services.tailscale.enable = true;
-            services.karabiner-elements.enable = true;
             nix.enable = false;
             nixpkgs.config.allowUnfree = true;
             system.stateVersion = 6;
