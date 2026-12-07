@@ -1,6 +1,17 @@
 darwin-nix Setup
 ================
 
+
+## Manual App Installs (`.dmg`)
+
+Install the following apps directly via their `.dmg` installers instead of Nix:
+
+- **Brave / Firefox:** Keeps built-in security auto-updaters working (since `/nix/store` is read-only).
+- **IntelliJ IDEA** Keeps built-in security auto-updaters working
+- **Raycast:** Prevents macOS from resetting Accessibility permissions every time the `/nix/store` path changes on a Nix update.
+- **Ghostty:** Same, auto-updater keeps working
+
+
 0. Install Nix (Determinate Systems):
    curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
    (Alternatively, download and run the macOS .pkg from https://determinate.systems)

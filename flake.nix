@@ -28,9 +28,6 @@
             nixpkgs.hostPlatform = "aarch64-darwin";
 
             environment.systemPackages = with pkgs; [
-              firefox-bin
-              brave
-              raycast
               aerospace
             ];
 
