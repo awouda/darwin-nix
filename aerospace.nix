@@ -44,6 +44,18 @@
     cmd-alt-ctrl-equal = 'resize smart +50'
     cmd-alt-ctrl-0 = 'balance-sizes'
 
+    # --- Named Workspaces (Caps Lock + B/C/T/M) ---
+    cmd-alt-ctrl-b = 'workspace browser'
+    cmd-alt-ctrl-c = 'workspace coding'
+    cmd-alt-ctrl-t = 'workspace terminal'
+    cmd-alt-ctrl-m = 'workspace messaging'
+
+    # --- Move Window to Named Workspaces ---
+    cmd-alt-shift-ctrl-b = 'move-node-to-workspace browser'
+    cmd-alt-shift-ctrl-c = 'move-node-to-workspace coding'
+    cmd-alt-shift-ctrl-t = 'move-node-to-workspace terminal'
+    cmd-alt-shift-ctrl-m = 'move-node-to-workspace messaging'
+
     # --- Workspaces 1-9 (Caps Lock + 1-9) ---
     cmd-alt-ctrl-1 = 'workspace 1'
     cmd-alt-ctrl-2 = 'workspace 2'
@@ -67,8 +79,8 @@
     cmd-alt-shift-ctrl-9 = 'move-node-to-workspace 9'
 
     # --- Layout & Window State ---
-    cmd-alt-ctrl-m = 'fullscreen'                                      # Toggle fullscreen
-    cmd-alt-ctrl-t = 'layout floating tiling'                          # Toggle floating vs. tiled
+    cmd-alt-shift-ctrl-a = 'fullscreen'                                # Toggle fullscreen
+    cmd-alt-shift-ctrl-f = 'layout floating tiling'                    # Toggle floating vs. tiled
     cmd-alt-ctrl-slash = 'layout tiles horizontal vertical'            # Flip split direction
     cmd-alt-ctrl-comma = 'layout accordion horizontal vertical'        # Toggle accordion layout
     cmd-alt-ctrl-tab = 'workspace-back-and-forth'                      # Jump to previous workspace
@@ -82,5 +94,39 @@
     cmd-alt-ctrl-w = 'exec-and-forget open "raycast://extensions/raycast/navigation/switch-windows"'         # Window switcher
     cmd-alt-ctrl-f = 'exec-and-forget open "raycast://extensions/raycast/file-search/search-files"'           # File search
     cmd-alt-ctrl-v = 'exec-and-forget open "raycast://extensions/raycast/clipboard-history/clipboard-history"' # Clipboard history
+
+    # --- Vaste Workspaces voor Apps ---
+    [[on-window-detected]]
+    if.app-id = 'org.mozilla.firefox'
+    run = 'move-node-to-workspace browser'
+
+    [[on-window-detected]]
+    if.app-id = 'com.jetbrains.intellij'
+    run = 'move-node-to-workspace coding'
+
+    [[on-window-detected]]
+    if.app-id = 'com.microsoft.teams2'
+    run = 'move-node-to-workspace messaging'
+
+    [[on-window-detected]]
+    if.app-id = 'com.microsoft.Outlook'
+    run = 'move-node-to-workspace 5'
+
+    # --- Floating Rules voor Modals & Non-Tiling Apps ---
+    [[on-window-detected]]
+    if.app-id = 'com.tinyspeck.slackmacgap'
+    run = 'layout floating'
+
+    [[on-window-detected]]
+    if.app-id = 'com.spotify.client'
+    run = 'layout floating'
+
+    [[on-window-detected]]
+    if.app-id = 'us.zoom.xos'
+    run = 'layout floating'
+
+    [[on-window-detected]]
+    if.app-id = 'com.apple.finder'
+    run = 'layout floating'
   '';
 }
