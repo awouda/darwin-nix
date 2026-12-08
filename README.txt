@@ -42,3 +42,7 @@ Install the following apps directly via their `.dmg` installers instead of Nix:
 4. Post-install manual steps:
    - Brave: Open brave://settings/extensions/v2 and toggle uBlock Origin On.
    - Hyperkey: Enable Hyper Key in Raycast Settings -> Extensions -> Hyper Key (without Shift)
+
+Make a symlink for ideavimrc
+
+`ln -s "$HOME/nix/config/.ideavimrc" "$HOME/.ideavimrc"`

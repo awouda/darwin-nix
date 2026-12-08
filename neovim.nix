@@ -69,7 +69,7 @@
       vim.keymap.set('n', '<leader>rn', vim.lsp.buf.rename)
     '';
 
-    # 3. Your Vim-style extra config (ook 1-op-1 bruikbaar in IdeaVim)
+    # 3. Your Vim-style extra config (gelijkgetrokken met IdeaVim)
     extraConfig = ''
       let mapleader = ","
       set clipboard+=unnamedplus
@@ -83,15 +83,26 @@
       " Gewoon plakken over een visuele selectie zonder je register te verliezen
       xnoremap p "_dP
 
-      " Plakken binnen (), {} en "" met behoud van je yank/delete-register
+      " Plakken binnen (...), {...}, "...", [...] en '...' met behoud van yank/delete-register
       nnoremap <leader>h "_ci(<C-r>"<Esc>
       nnoremap <leader>a "_ci{<C-r>"<Esc>
       nnoremap <leader>q "_ci"<C-r>"<Esc>
+      nnoremap <leader>v "_ci[<C-r>"<Esc>
+      nnoremap <leader>s "_ci'<C-r>"<Esc>
 
-      " Kopiëren binnen (), {} en "" (vervang yi door vi als je alleen wilt selecteren)
+      " Kopiëren binnen (...), {...}, "...", [...] en '...' (vervang yi door vi als je alleen wilt selecteren)
       nnoremap <leader>ch yi(
       nnoremap <leader>ca yi{
       nnoremap <leader>cq yi"
+      nnoremap <leader>cv yi[
+      nnoremap <leader>cs yi'
+
+      " Deleten (knippen) binnen (...), {...}, "...", [...] en '...' — gebruik "_di(...) als je je klembord wilt behouden
+      nnoremap <leader>dh di(
+      nnoremap <leader>da di{
+      nnoremap <leader>dq di"
+      nnoremap <leader>dv di[
+      nnoremap <leader>ds di'
 
       " Auto-format Nix on save
       autocmd BufWritePost *.nix silent! !nixpkgs-fmt %
