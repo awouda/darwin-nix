@@ -34,6 +34,9 @@
 
     # 2. Replicating your Ryzen Lua Setup
     initLua = ''
+      -- Zorg dat "," al bekend is vóór de Lua-keymaps worden aangemaakt
+      vim.g.mapleader = ","
+
       -- Start Treesitter natively (Replaces the broken .setup call)
       vim.api.nvim_create_autocmd("FileType", {
         pattern = { "java", "rust", "scala", "go", "javascript", "typescript", "nix", "lua", "bash" },
@@ -66,8 +69,9 @@
       vim.keymap.set('n', '<leader>rn', vim.lsp.buf.rename)
     '';
 
-    # 3. Your Vim-style extra config
+    # 3. Your Vim-style extra config (ook 1-op-1 bruikbaar in IdeaVim)
     extraConfig = ''
+      let mapleader = ","
       set clipboard+=unnamedplus
       set number
       set relativenumber
@@ -76,10 +80,21 @@
       nnoremap S "+y
       vnoremap S "+y
 
+      " Gewoon plakken over een visuele selectie zonder je register te verliezen
+      xnoremap p "_dP
+
+      " Plakken binnen (), {} en "" met behoud van je yank/delete-register
+      nnoremap <leader>h "_ci(<C-r>"<Esc>
+      nnoremap <leader>a "_ci{<C-r>"<Esc>
+      nnoremap <leader>q "_ci"<C-r>"<Esc>
+
+      " Kopiëren binnen (), {} en "" (vervang yi door vi als je alleen wilt selecteren)
+      nnoremap <leader>ch yi(
+      nnoremap <leader>ca yi{
+      nnoremap <leader>cq yi"
+
       " Auto-format Nix on save
       autocmd BufWritePost *.nix silent! !nixpkgs-fmt %
-
-      let mapleader = ","
 
       " JSON formatting helper
       command! FormatJSON %!${pkgs.jq}/bin/jq .
