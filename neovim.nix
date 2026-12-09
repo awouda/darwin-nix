@@ -8,10 +8,19 @@
     withNodeJs = true;
     withPython3 = true;
 
+    # Needed for Telescope live_grep and fast file finding
+    extraPackages = with pkgs; [
+      ripgrep
+      fd
+    ];
+
     # 1. The Plugins (Now including the base plugin explicitly)
     plugins = with pkgs.vimPlugins; [
       tokyonight-nvim
       nvim-lspconfig
+      plenary-nvim
+      telescope-nvim
+      harpoon2
 
       # We add the base plugin AND the parsers
       nvim-treesitter
@@ -67,6 +76,25 @@
       vim.keymap.set('n', 'gd', vim.lsp.buf.definition)
       vim.keymap.set('n', 'K', vim.lsp.buf.hover)
       vim.keymap.set('n', '<leader>rn', vim.lsp.buf.rename)
+
+      -- Telescope Setup & Keybindings
+      local builtin = require('telescope.builtin')
+      vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = 'Telescope find files' })
+      vim.keymap.set('n', '<leader>fg', builtin.live_grep, { desc = 'Telescope live grep' })
+      vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = 'Telescope buffers' })
+      vim.keymap.set('n', '<leader>fh', builtin.help_tags, { desc = 'Telescope help tags' })
+
+      -- Harpoon 2 Setup & Keybindings (,m instead of ,a to avoid clashing with your {...} paste)
+      local harpoon = require("harpoon")
+      harpoon:setup()
+
+      vim.keymap.set("n", "<leader>m", function() harpoon:list():add() end)
+      vim.keymap.set("n", "<C-e>", function() harpoon.ui:toggle_quick_menu(harpoon:list()) end)
+
+      vim.keymap.set("n", "<C-h>", function() harpoon:list():select(1) end)
+      vim.keymap.set("n", "<C-t>", function() harpoon:list():select(2) end)
+      vim.keymap.set("n", "<C-n>", function() harpoon:list():select(3) end)
+      vim.keymap.set("n", "<C-s>", function() harpoon:list():select(4) end)
     '';
 
     # 3. Your Vim-style extra config (gelijkgetrokken met IdeaVim)
