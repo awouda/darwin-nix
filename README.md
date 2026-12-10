@@ -8,7 +8,7 @@ Install the following apps directly via their `.dmg` installers instead of Nix:
 
 - **Brave / Firefox:** Keeps built-in security auto-updaters working (since `/nix/store` is read-only).
 - **IntelliJ IDEA** Keeps built-in security auto-updaters working
-- **Raycast:** Prevents macOS from resetting Accessibility permissions every time the `/nix/store` path changes on a Nix update.
+- **Tinycast:** Prevents macOS from resetting Accessibility permissions every time the `/nix/store` path changes on a Nix update.
 - **Ghostty:** Same, auto-updater keeps working
 
 
@@ -41,7 +41,8 @@ Install the following apps directly via their `.dmg` installers instead of Nix:
 
 4. Post-install manual steps:
    - Brave: Open brave://settings/extensions/v2 and toggle uBlock Origin On.
-   - Hyperkey: Enable Hyper Key in Raycast Settings -> Extensions -> Hyper Key (without Shift)
+   - Hyperkey: Enable Hyper Key in Tinycast Settings -> General -> Hyper Key (without Shift)
+   - add Tynicast settings for: hyper+w  for window selector, hyper+d for general app selector, hyper+f for file search
 
 Make a symlink for ideavimrc
 

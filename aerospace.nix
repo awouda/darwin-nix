@@ -89,12 +89,6 @@
     cmd-alt-ctrl-enter = 'exec-and-forget open -na Ghostty'            # Open new Ghostty window
     cmd-9 = 'exec-and-forget open -a Ghostty'                          # Focus existing Ghostty
 
-    # --- Raycast ---
-    cmd-alt-ctrl-d = 'exec-and-forget open "raycast://"'                                                      # App launcher
-    cmd-alt-ctrl-w = 'exec-and-forget open "raycast://extensions/raycast/navigation/switch-windows"'         # Window switcher
-    cmd-alt-ctrl-f = 'exec-and-forget open "raycast://extensions/raycast/file-search/search-files"'           # File search
-    cmd-alt-ctrl-v = 'exec-and-forget open "raycast://extensions/raycast/clipboard-history/clipboard-history"' # Clipboard history
-
     # --- Vaste Workspaces voor Apps ---
     [[on-window-detected]]
     if.app-id = 'org.mozilla.firefox'
