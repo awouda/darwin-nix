@@ -28,6 +28,7 @@ nnoremap <leader>dq di"
 nnoremap <leader>dv di[
 nnoremap <leader>ds di'
 
-Plug 'machakann/vim-highlightedyank'
-Plug 'tpope/vim-commentary'
+
+set commentary
+set highlightedyank
 

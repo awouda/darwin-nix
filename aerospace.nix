@@ -13,12 +13,12 @@
     default-root-container-orientation = 'auto'
 
     [gaps]
-    inner.horizontal = 8
-    inner.vertical = 8
-    outer.left = 8
-    outer.bottom = 8
-    outer.top = 8
-    outer.right = 8
+    inner.horizontal = 2
+    inner.vertical = 2
+    outer.left = 1
+    outer.bottom = 1
+    outer.top = 1
+    outer.right = 1
 
     [mode.main.binding]
     # --- Focus Navigation (Caps Lock + HJKL) ---
@@ -85,9 +85,7 @@
     cmd-alt-ctrl-comma = 'layout accordion horizontal vertical'        # Toggle accordion layout
     cmd-alt-ctrl-tab = 'workspace-back-and-forth'                      # Jump to previous workspace
 
-    # --- Terminal (Ghostty) ---
-    cmd-alt-ctrl-enter = 'exec-and-forget open -na Ghostty'            # Open new Ghostty window
-    cmd-9 = 'exec-and-forget open -a Ghostty'                          # Focus existing Ghostty
+    cmd-9 = 'exec-and-forget open -a Rex'
 
     # --- Vaste Workspaces voor Apps ---
     [[on-window-detected]]

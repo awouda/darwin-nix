@@ -1,19 +1,6 @@
 { pkgs, ... }:
 let
   ### --- Custom Scripts as Nix Packages ---
-  rif = pkgs.writeShellScriptBin "rif" ''
-    FIND=$1; REPLACE=$2
-    echo "Replacing $FIND with $REPLACE in:"
-    ${pkgs.silver-searcher}/bin/ag --hidden -lQ "$FIND"
-    ${pkgs.silver-searcher}/bin/ag --hidden -lQ "$FIND" | xargs ${pkgs.gnused}/bin/sed -i '.bak' "s/$FIND/$REPLACE/g"
-  '';
-
-  fsb = pkgs.writeShellScriptBin "fsb" ''
-    pattern=$*
-    branches=$(git branch --all | ${pkgs.gawk}/bin/awk 'tolower($0) ~ /'"$pattern"'/') &&
-    branch=$(echo "$branches" | ${pkgs.fzf}/bin/fzf --reverse -1 -0 +m) &&
-    git checkout $(echo "$branch" | sed "s/.* //" | sed "s#remotes/[^/]*/##")
-  '';
 
   fshow = pkgs.writeShellScriptBin "fshow" ''
     git log --graph --color=always --format="%C(auto)%h%d %s %C(black)%C(bold)%cr" "$@" | ${pkgs.fzf}/bin/fzf --ansi --no-sort --reverse --tiebreak=index \
@@ -43,8 +30,6 @@ in
 {
   home.packages = with pkgs; [
     # --- Custom Scripts ---
-    rif
-    fsb
     fshow
     git-fuzzy-pkg
 
@@ -75,7 +60,6 @@ in
     fd
     jq
     yq
-    silver-searcher
     gnused
     gawk
 
@@ -114,6 +98,7 @@ in
     glow
     gitu
     tree
+    ripgrep
 
     # --- AI ---
     ollama

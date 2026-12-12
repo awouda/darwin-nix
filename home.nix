@@ -196,6 +196,8 @@
     '';
 
     initContent = ''
+      setopt IGNORE_EOF
+
       # The Fix for URLs: Stop Zsh from complaining about '?' or '&' in curls
       unsetopt nomatch
 
@@ -224,6 +226,10 @@
 
       # 2. K8s context helpers
       mpd() { kubectx fxi-001-nonprod && kubens magicplus-dev; }
+
+      #to prevent CTRL-D exiting Rex
+      bindkey '^D' delete-char
+
     '';
 
     shellAliases = {
@@ -249,6 +255,7 @@
       # MacOS Rebuild (Updated for Zsh)
       drsw = "sudo darwin-rebuild switch --flake path:$HOME/nix/config#$(scutil --get LocalHostName)";
       colstart = "colima start --vm-type=vz --mount-type=virtiofs --vz-rosetta --cpu 6 --memory 8 --disk 100 --runtime docker";
+
     };
   };
 }
