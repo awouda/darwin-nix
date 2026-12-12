@@ -8,7 +8,7 @@
     enable-normalization-flatten-containers = true
     enable-normalization-opposite-orientation-for-nested-containers = true
 
-    accordion-padding = 30
+    accordion-padding = 1
     default-root-container-layout = 'tiles'
     default-root-container-orientation = 'auto'
 
