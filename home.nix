@@ -155,7 +155,10 @@
   '';
 
   programs.zoxide.enable = true;
-  programs.fzf.enable = true;
+  programs.fzf = {
+    enable = true;
+    historyWidget.zsh.command = "";
+  };
   programs.direnv = {
     enable = true;
     nix-direnv.enable = true;

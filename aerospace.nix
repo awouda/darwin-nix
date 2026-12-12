@@ -13,8 +13,8 @@
     default-root-container-orientation = 'auto'
 
     [gaps]
-    inner.horizontal = 2
-    inner.vertical = 2
+    inner.horizontal = 1
+    inner.vertical = 1
     outer.left = 1
     outer.bottom = 1
     outer.top = 1
@@ -94,7 +94,7 @@
 
     [[on-window-detected]]
     if.app-id = 'com.jetbrains.intellij'
-    run = 'move-node-to-workspace coding'
+    run = ['move-node-to-workspace coding', 'layout accordion']
 
     [[on-window-detected]]
     if.app-id = 'com.microsoft.teams2'
