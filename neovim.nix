@@ -5,6 +5,7 @@
     defaultEditor = true;
     viAlias = true;
     vimAlias = true;
+    withRuby = false;
     withNodeJs = true;
     withPython3 = true;
 
@@ -41,10 +42,11 @@
       rustaceanvim
     ];
 
-    # 2. Replicating your Ryzen Lua Setup
+    # 2. Replicating your Ryzen Lua Setup + Terminal Background Sync
     initLua = ''
       -- Zorg dat "," al bekend is vóór de Lua-keymaps worden aangemaakt
       vim.g.mapleader = ","
+      vim.opt.termguicolors = true
 
       -- Start Treesitter natively (Replaces the broken .setup call)
       vim.api.nvim_create_autocmd("FileType", {
@@ -54,15 +56,39 @@
         end
       })
 
-      -- Apply Tokyonight
-      vim.cmd.colorscheme "tokyonight-night"
+      -- Custom granular highlights (re-applied whenever the colorscheme switches)
+      local function apply_custom_highlights()
+        local hl = vim.api.nvim_set_hl
+        local is_light = (vim.o.background == "light")
+        hl(0, "@attribute", { fg = is_light and "#8c6c3e" or "#e0af68", bold = true })           -- @Component
+        hl(0, "@keyword.modifier", { fg = is_light and "#7847bd" or "#bb9af7", italic = true })  -- public, static
+        hl(0, "@type.qualifier", { fg = is_light and "#007197" or "#7dcfff" })                   -- final
+        hl(0, "@constant", { fg = is_light and "#b15c00" or "#ff9e64", bold = true })            -- JOB_KEY
+      end
 
-      -- Your custom granular highlights
-      local hl = vim.api.nvim_set_hl
-      hl(0, "@attribute", { fg = "#e0af68", bold = true })           -- @Component
-      hl(0, "@keyword.modifier", { fg = "#bb9af7", italic = true })  -- public, static
-      hl(0, "@type.qualifier", { fg = "#7dcfff" })                   -- final
-      hl(0, "@constant", { fg = "#ff9e64", bold = true })            -- JOB_KEY
+      -- Sync Tokyonight variant with Rex's terminal background (OSC 11 / vim.o.background)
+      local function sync_with_terminal()
+        local target_scheme = (vim.o.background == "dark") and "tokyonight-night" or "tokyonight-day"
+        if vim.g.colors_name ~= target_scheme then
+          vim.cmd.colorscheme(target_scheme)
+        end
+        apply_custom_highlights()
+      end
+
+      local theme_group = vim.api.nvim_create_augroup("SyncTerminalBg", { clear = true })
+
+      vim.api.nvim_create_autocmd("ColorScheme", {
+        group = theme_group,
+        callback = apply_custom_highlights,
+      })
+
+      vim.api.nvim_create_autocmd("OptionSet", {
+        pattern = "background",
+        group = theme_group,
+        callback = sync_with_terminal,
+      })
+
+      sync_with_terminal()
 
       -- Modern LSP (0.11 Style)
       if vim.lsp.enable then
@@ -131,6 +157,10 @@
       nnoremap <leader>dq di"
       nnoremap <leader>dv di[
       nnoremap <leader>ds di'
+
+      " Buffer navigatie
+      nnoremap <S-h> :bprevious<CR>
+      nnoremap <S-l> :bnext<CR>
 
       " Auto-format Nix on save
       autocmd BufWritePost *.nix silent! !nixpkgs-fmt %
