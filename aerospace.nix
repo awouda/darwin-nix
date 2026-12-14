@@ -85,7 +85,13 @@
     cmd-alt-ctrl-comma = 'layout accordion horizontal vertical'        # Toggle accordion layout
     cmd-alt-ctrl-tab = 'workspace-back-and-forth'                      # Jump to previous workspace
 
-    cmd-9 = 'exec-and-forget open -a Rex'
+    cmd-0 = 'exec-and-forget open -a Rex'
+
+    # Move active workspace to laptop / secondary monitor
+    cmd-alt-ctrl-g = 'move-workspace-to-monitor secondary'
+
+    # Move active workspace back to LG / main monitor
+    cmd-alt-ctrl-shift-g = 'move-workspace-to-monitor main'
 
     # --- Vaste Workspaces voor Apps ---
     [[on-window-detected]]
