@@ -3,10 +3,10 @@ let
   ### --- Custom Scripts as Nix Packages ---
 
   fshow = pkgs.writeShellScriptBin "fshow" ''
-    git log --graph --color=always --format="%C(auto)%h%d %s %C(black)%C(bold)%cr" "$@" | ${pkgs.fzf}/bin/fzf --ansi --no-sort --reverse --tiebreak=index \
-      --preview 'git show --color=always $(echo {} | grep -o "[a-f0-9]{7}" | head -1 )' \
-      --bind "ctrl-o:become:(echo {} | grep -o '[a-f0-9]{7}' | head -1 | xargs git checkout)" \
-      --bind "ctrl-m:execute:(echo {} | grep -o '[a-f0-9]{7}' | head -1 | xargs -I % sh -c 'git show --color=always % | less -R')"
+    ${pkgs.git}/bin/git log --graph --color=always --format="%C(auto)%h%d %s %C(black)%C(bold)%cr" "$@" | ${pkgs.fzf}/bin/fzf --ansi --no-sort --reverse --tiebreak=index \
+      --preview '${pkgs.git}/bin/git show --color=always $(echo {} | ${pkgs.gnugrep}/bin/grep -oE "[a-f0-9]{7,}" | head -1)' \
+      --bind "ctrl-o:become:(echo {} | ${pkgs.gnugrep}/bin/grep -oE '[a-f0-9]{7,}' | head -1 | xargs ${pkgs.git}/bin/git checkout)" \
+      --bind "ctrl-m:execute:(echo {} | ${pkgs.gnugrep}/bin/grep -oE '[a-f0-9]{7,}' | head -1 | xargs -I % sh -c '${pkgs.git}/bin/git show --color=always % | less -R')"
   '';
 
   git-fuzzy-pkg = pkgs.stdenv.mkDerivation {

@@ -48,6 +48,22 @@
   ### --- Shared Tool Configurations ---
   programs.starship.enable = true;
 
+  # Global ripgrep configuration & ignore rules (used by rg and Telescope live_grep)
+  xdg.configFile."ripgrep/ignore".text = ''
+    target/
+    node_modules/
+    .bsp/
+    .bloop/
+    .metals/
+    .sbt/
+    *.class
+    *.tasty
+  '';
+
+  xdg.configFile."ripgrep/config".text = ''
+    --ignore-file=${config.home.homeDirectory}/.config/ripgrep/ignore
+  '';
+
   ### 1. Generic Ghostty Dark Theme (Nightfly)
   xdg.configFile."ghostty/themes/dark".text = ''
     background = #011627
@@ -196,6 +212,9 @@
       else
         compinit -C
       fi
+
+      # -- setting ripgrep exclusions --
+      export RIPGREP_CONFIG_PATH="$HOME/.config/ripgrep/config"
     '';
 
     initContent = ''
