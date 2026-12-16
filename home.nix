@@ -291,9 +291,7 @@
       tree = "tree -I 'node_modules|cache|target'";
 
       # MacOS Rebuild (Updated for Zsh)
-      drsw = " sudo
-        darwin-rebuild
-        switch - -flake path:$HOME/nix/config#$(scutil --get LocalHostName)";
+      drsw = "sudo darwin-rebuild switch --flake path:$HOME/nix/config#$(scutil --get LocalHostName)";
       colstart = "colima start --vm-type=vz --mount-type=virtiofs --vz-rosetta --cpu 6 --memory 8 --disk 100 --runtime docker";
 
     };

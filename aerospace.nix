@@ -1,6 +1,10 @@
 { ... }:
 {
+
+
   xdg.configFile."aerospace/aerospace.toml".text = ''
+    config-version = 2
+
     start-at-login = true
     after-login-command = []
     after-startup-command = []
@@ -13,12 +17,12 @@
     default-root-container-orientation = 'auto'
 
     [gaps]
-    inner.horizontal = 1
-    inner.vertical = 1
-    outer.left = 1
-    outer.bottom = 1
-    outer.top = 1
-    outer.right = 1
+    inner.horizontal = 5
+    inner.vertical = 5
+    outer.left = 5
+    outer.bottom = 5
+    outer.top = 5
+    outer.right = 5
 
     [mode.main.binding]
     # --- Focus Navigation (Caps Lock + HJKL) ---
