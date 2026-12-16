@@ -28,8 +28,11 @@
             nixpkgs.hostPlatform = "aarch64-darwin";
 
             environment.systemPackages = with pkgs; [
+              tailscale
               aerospace
             ];
+
+            services.tailscale.enable = true;
 
             # Brave Browser Managed Policies (verify at brave://policy)
             # Note: uBlock Origin (MV2) is enabled separately at brave://settings/extensions/v2
