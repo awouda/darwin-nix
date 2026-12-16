@@ -16,6 +16,21 @@
   home.file."Library/Application Support/gitui/theme.ron".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/gitui/theme.ron";
   home.file.".docker/cli-plugins/docker-buildx".source = "${pkgs.docker-buildx}/libexec/docker/cli-plugins/docker-buildx";
 
+
+  ### aider setup
+  home.packages = with pkgs; [
+    aider-chat
+  ];
+
+  home.sessionVariables = {
+    OLLAMA_API_BASE = "http://wojo-ai-server:11434";
+  };
+
+  home.file.".aider.conf.yml".text = ''
+    model: ollama_chat/qwen3-coder-32k:latest
+    auto-commits: false
+  '';
+
   programs.gitui = {
     enable = true;
     theme = ''
