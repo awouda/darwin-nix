@@ -13,15 +13,18 @@ Install the following apps directly via their `.dmg` installers instead of Nix:
 
 
 0. Install Nix (Determinate Systems):
-   `curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install`
+
+   ```curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install```
 
    (Alternatively, download and run the macOS .pkg from https://determinate.systems)
 
    Restart your terminal after installation.
 
 1. Clone this repository into ~/nix/config:
+   ```
    git clone https://github.com/awouda/darwin-nix.git ~/nix/config
    cd ~/nix/config
+   ```
 
 2. Create local.nix (this file is gitignored and stays on this machine):
 
