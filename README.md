@@ -35,8 +35,9 @@ Install the following apps directly via their `.dmg` installers instead of Nix:
    - <NEW-USERNAME>: run `whoami`
 
 3. Bootstrap nix-darwin (first-time run):
+   ```
    sudo nix run nix-darwin -- switch --flake path:$HOME/nix/config#$(scutil --get LocalHostName)
-
+   ```
    After the first successful switch, use the `drsw` alias for updates.
 
 4. Post-install manual steps:
